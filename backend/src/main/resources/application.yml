@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: chalkline-school-erp
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:school_erp}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update        # creates/updates tables automatically. Use "validate" + migrations in production.
+    open-in-view: false
+    properties:
+      hibernate.format_sql: false
+server:
+  port: 8080
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-dev-only-secret-change-me}
+    access-minutes: 15
+    refresh-days: 7
+  cookie-secure: ${COOKIE_SECURE:false}
+  cookie-same-site: Lax
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  seed:
+    enabled: true
+    password: ${SEED_PASSWORD:Chalk@123}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
